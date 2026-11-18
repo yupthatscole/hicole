@@ -1,0 +1,192 @@
+/* every colour comes from the catweb cat: its outline, fur, ears and nose */
+:root {
+    --bg: #1c1924;
+    --surface: #25212f;
+    --text: #efeaf9;
+    --muted: #a69fb8;
+    --line: #3a3349;
+    --accent: #b8a3fb;      /* fur */
+    --deep: #7a4ae6;        /* collar */
+    --pink: #f2a7e0;        /* ears */
+    --hot: #e2639f;         /* nose */
+    --shadow: #7a4ae6;
+    --pixel: "Pixelify Sans", "Courier New", monospace;
+    --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "DM Mono", ui-monospace, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg: #f4f0fc;
+        --surface: #ffffff;
+        --text: #1c1924;
+        --muted: #5f5873;
+        --line: #d6cdea;
+        --accent: #5b34c4;
+        --deep: #5b34c4;
+        --pink: #c2409a;
+        --hot: #c2327a;
+        --shadow: #b8a3fb;
+    }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+}
+
+.top, main, footer { max-width: 960px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+a:hover { color: var(--pink); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+
+p { margin: 0 0 14px; text-wrap: pretty; }
+::selection { background: var(--deep); color: #fff; }
+
+
+/* ── top bar ── */
+.top { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 22px; font-family: var(--mono); font-size: 15px; }
+.top a { text-decoration: none; }
+.top nav { display: flex; gap: 22px; }
+.home { color: var(--muted); }
+
+
+/* ── hero ── */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; padding: 72px 0 88px; }
+
+h1 {
+    margin: 0 0 22px;
+    font-family: var(--pixel);
+    font-weight: 700;
+    font-size: clamp(52px, 11vw, 112px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+}
+
+.lede { max-width: 30em; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; }
+
+.status { display: inline-flex; align-items: center; gap: 10px; margin: 8px 0 0; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.dot { width: 8px; height: 8px; background: var(--hot); }
+
+/* the cat. pixel art, so it only ever moves in whole steps */
+.mascot { position: relative; padding-bottom: 6px; }
+.cat { display: block; padding: 0; border: 0; background: none; cursor: pointer; animation: idle 1.6s steps(1) infinite; }
+.cat img { display: block; width: 168px; height: 180px; image-rendering: pixelated; }
+.cat.hop { animation: hop 0.36s steps(3) 1; }
+@keyframes idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+
+.bubble {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+    width: max-content;
+    max-width: 230px;
+    margin: 0;
+    padding: 6px 12px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--pixel);
+    font-size: 17px;
+    line-height: 1.25;
+    box-shadow: 4px 4px 0 var(--shadow);
+}
+
+
+/* ── sections ── */
+section { padding: 0 0 80px; }
+
+h2 { margin: 0 0 28px; font-family: var(--pixel); font-weight: 500; font-size: 30px; line-height: 1.1; color: var(--accent); }
+h2::before { content: "> "; color: var(--hot); }
+
+/* medium weight + a bit of spacing here. in bold at this size the c closes up and catweb reads as oatweb */
+h3 { margin: 0 0 8px; font-family: var(--pixel); font-weight: 500; font-size: 36px; line-height: 1.05; letter-spacing: 0.03em; }
+
+.num { margin: 0 0 6px; font-family: var(--mono); font-size: 14px; color: var(--hot); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; font-family: var(--mono); font-weight: 500; }
+.links a::after { content: " ->"; }
+
+
+/* ── catweb, the big one ── */
+.feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 36px; align-items: center; margin-bottom: 44px; }
+
+/* hard offset shadows, no blur. same idea as the cat: nothing here is soft */
+.shot { display: block; border: 2px solid var(--line); box-shadow: 10px 10px 0 var(--shadow); transition: transform 0.12s steps(2), box-shadow 0.12s steps(2); }
+.shot:hover { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--shadow); }
+.shot img { display: block; width: 100%; height: auto; }
+
+.specs { margin: 18px 0 20px; font-family: var(--mono); font-size: 15px; }
+.specs div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px dashed var(--line); }
+.specs div:last-child { border-bottom: 1px dashed var(--line); }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; text-align: right; }
+
+
+/* ── the other two ── */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.card { display: flex; flex-direction: column; padding: 24px; background: var(--surface); border: 2px solid var(--line); box-shadow: 6px 6px 0 var(--line); }
+.card .links { margin-top: auto; padding-top: 6px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; padding: 0; list-style: none; font-family: var(--mono); font-size: 14px; }
+.tags li { padding: 1px 9px; border: 1px solid var(--line); color: var(--muted); }
+.tags.big { margin: 0; gap: 10px; font-size: 17px; }
+.tags.big li { padding: 6px 14px; border: 2px solid var(--line); background: var(--surface); color: var(--text); }
+
+
+/* ── sneak peeks. dashed everything, because its not finished ── */
+.section-note { margin: -16px 0 24px; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+
+.peek { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 28px; align-items: center; padding: 24px; border: 2px dashed var(--line); margin-bottom: 24px; }
+.peek p:last-child { margin-bottom: 0; }
+.peek .specs { margin-bottom: 0; }
+.peek-shot { display: block; width: 100%; height: auto; border: 2px solid var(--line); }
+.peek-shot.empty {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: 12px;
+    border-style: dashed;
+    /* diagonal stripes, like the placeholder on an unfinished build */
+    background: repeating-linear-gradient(135deg, transparent 0 10px, var(--surface) 10px 20px);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+}
+.badge { display: inline-block; margin: 0 0 10px; padding: 1px 9px; background: var(--hot); color: #1c1924; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+
+
+/* ── say hi ── */
+.contact p { color: var(--muted); }
+.email { display: inline-block; margin-bottom: 14px; font-family: var(--pixel); font-weight: 500; font-size: clamp(30px, 7vw, 64px); line-height: 1.1; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+
+footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--line); font-family: var(--mono); font-size: 14px; color: var(--muted); }
+footer p { margin: 0; }
+
+
+/* ── phones ── */
+@media (max-width: 720px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding: 40px 0 64px; gap: 36px; }
+    .mascot { justify-self: start; margin-top: 28px; }   /* room for the speech bubble */
+    .bubble { right: auto; left: 0; }
+    .cat img { width: 112px; height: 120px; }
+    .feature, .pair, .peek { grid-template-columns: minmax(0, 1fr); }
+    .feature { gap: 30px; }
+    .shot { box-shadow: 6px 6px 0 var(--shadow); }
+    section { padding-bottom: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cat, .cat.hop { animation: none; }
+    .shot { transition: none; }
+}

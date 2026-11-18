@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>hi, i'm cole</title>
+    <meta name="description" content="cole. student and developer. i built a browser from scratch in rust, a programming language, and a desktop that lives in a browser tab.">
+    <meta name="theme-color" content="#1c1924">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Pixelify+Sans:wght@500;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+    <a class="home" href="#top">hicole.dev</a>
+    <nav aria-label="Sections">
+        <a href="#projects">projects</a>
+        <a href="#contact">say hi</a>
+    </nav>
+</header>
+
+<main id="top">
+    <section class="hero">
+        <div class="hero-text">
+            <h1>hi, i'm cole.</h1>
+            <p class="lede">
+                i build things from scratch to find out how they work. so far: a web browser,
+                a programming language,
+            </p>
+            <a href="https://github.com/yupthatscole">and a bunch of other stuff on my github.</a>
+            <br>
+            <p class="status"><span class="dot" aria-hidden="true"></span>student + developer, class of 2030</p>
+        </div>
+
+        <!-- the cat is catweb's logo. click it -->
+        <div class="mascot">
+            <p class="bubble" id="bubble" aria-live="polite" hidden></p>
+            <button class="cat" id="cat" aria-label="Pet the cat">
+                <img src="cat.png" width="14" height="15" alt="">
+            </button>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>stuff i built</h2>
+
+        <article class="feature">
+            <a class="shot" href="https://github.com/yupthatscole/catweb-releases">
+                <img src="catweb.png" width="1919" height="1079" alt="catweb's new tab page: a search box under the pixel cat logo, with tabs and an address bar above.">
+            </a>
+            <div class="feature-text">
+                <p class="num">01</p>
+                <h3>catweb</h3>
+                <p>
+                    a web browser built from scratch in rust, with its own custom rendering engine
+                    and dual engine support with webview2.
+                </p>
+                <dl class="specs">
+                    <div><dt>language</dt><dd>rust</dd></div>
+                    <div><dt>engine</dt><dd>custom, from scratch</dd></div>
+                    <div><dt>second engine</dt><dd>webview2</dd></div>
+                </dl>
+                <p class="links"><a href="https://github.com/yupthatscole/catweb-releases">download</a></p>
+            </div>
+        </article>
+
+        <div class="pair">
+            <article class="card">
+                <p class="num">02</p>
+                <h3>catscript</h3>
+                <p>
+                    a programming language with an unreasonable amount of cat references.
+                    you can write and run it in the browser.
+                </p>
+                <ul class="tags" aria-label="Built with"><li>python</li><li>html</li><li>css</li></ul>
+                <p class="links">
+                    <a href="https://yupthatscole.github.io/catscript/">try it</a>
+                    <a href="https://github.com/yupthatscole/catscript">source</a>
+                </p>
+            </article>
+
+            <article class="card">
+                <p class="num">03</p>
+                <h3>the desktop</h3>
+                <p>
+                    a windows 98 desktop in a browser tab. it has a window manager, a music player
+                    with a live spectrum, paint and a terminal. no frameworks, no build step.
+                </p>
+                <ul class="tags" aria-label="Built with"><li>javascript</li><li>html</li><li>css</li></ul>
+                <!-- swap this for wherever the desktop ends up living -->
+                <p class="links"><a href="https://desktop.hicole.dev">boot it up</a></p>
+            </article>
+        </div>
+    </section>
+
+    <section id="peeks">
+        <h2>sneak peeks</h2>
+        <p class="section-note">stuff that isn't out yet.</p>
+
+        <!-- copy this whole article for another sneak peek -->
+        <article class="peek">
+            <!-- a muted looping video acts like a gif but is about 5x smaller. meowphone.gif is there too if i ever need one
+                 no picture yet for a new peek? use: <div class="peek-shot empty" aria-hidden="true">no screenshots yet</div> -->
+            <video class="peek-shot" id="meowphone-clip" src="meowphone.mp4" poster="meowphone.jpg" width="432" height="600"
+                   autoplay muted loop playsinline
+                   aria-label="the meowphone in my hand: opening the clock, scrolling the home screen and opening the files app."></video>
+            <div>
+                <p class="badge">in progress</p>
+                <h3>meowphone one</h3>
+                <p>
+                    a phone prototype built on a $15 CYD (an esp32 board with a touchscreen) from aliexpress,
+                    running custom firmware i wrote in c++. it has a lock screen, a home screen and its own apps.
+                </p>
+                <dl class="specs">
+                    <div><dt>hardware</dt><dd>$15 CYD</dd></div>
+                    <div><dt>firmware</dt><dd>custom, c++</dd></div>
+                    <div><dt>working</dt><dd>video</dd></div>
+                    <div><dt>coming soon</dt><dd>audio + music</dd></div>
+                </dl>
+            </div>
+        </article>
+    </section>
+
+    <section>
+        <h2>what i use</h2>
+        <ul class="tags big"><li>rust</li><li>javascript</li><li>python</li><li>c++</li><li>html</li><li>css</li></ul>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>say hi</h2>
+        <a class="email" href="mailto:cole@hicole.dev">cole@hicole.dev</a>
+        <p>or find my code on <a href="https://github.com/yupthatscole">github</a>.</p>
+    </section>
+</main>
+
+<footer>
+    <p>this is the serious version. <a href="https://desktop.hicole.dev">the unserious one is over here.</a></p>
+</footer>
+
+<script>
+    // people who turned off animations get a paused clip with a play button instead
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const clip = document.getElementById('meowphone-clip');
+        clip.autoplay = false;
+        clip.pause();
+        clip.controls = true;
+    }
+
+    // the cat says things when you click it
+    const lines = ['meow.', 'hi.', 'i am the logo of a web browser.', 'this is the professional site. behave.', 'ok thats enough.'];
+    const cat = document.getElementById('cat');
+    const bubble = document.getElementById('bubble');
+    let next = 0;
+    let timer;
+    cat.addEventListener('click', () => {
+        bubble.textContent = lines[next];
+        bubble.hidden = false;
+        next = (next + 1) % lines.length;
+        // restart the hop even if its already mid-hop
+        cat.classList.remove('hop');
+        void cat.offsetWidth;
+        cat.classList.add('hop');
+        clearTimeout(timer);
+        timer = setTimeout(() => (bubble.hidden = true), 2600);
+    });
+</script>
+
+</body>
+</html>
